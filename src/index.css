@@ -9,3 +9,8 @@ body {
    font-size: 1rem;
    background-color: #fff;
 }
+a.active {
+    border-left: 3px solid rgba(0, 0, 0, 0.4);
+    padding-left: 13px;
+    color:rgba(0, 0, 0, 0.87) 
+}

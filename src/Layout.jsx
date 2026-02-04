@@ -9,9 +9,10 @@ import Toolbar from '@mui/material/Toolbar'
 import Typography from '@mui/material/Typography'
 import { Link } from 'react-router'
 
+
 const StyledTabs = styled(Tabs)({
       '& .MuiTabs-indicator': {
-        backgroundColor:'rgba(0, 0, 0, 0.6)',
+        backgroundColor:'transparent',
         left:0,
       },
       borderLeft: '1px solid rgba(0, 0, 0, 0.6)',
@@ -39,6 +40,20 @@ const MyAppBar = styled(AppBar)(({theme})=> ({
         paddingLeft:20
     }
 }))
+
+
+function activeLink() {
+   const sidebarLinksEls = document.querySelectorAll('.link');
+   const windowPathname = window.location.pathname;
+  
+    sidebarLinksEls.forEach(link => {
+      const linkPathname = new URL(link).pathname
+       link.classList.remove('active')
+      if(windowPathname === linkPathname){
+        link.classList.add('active')
+      }})
+    }
+
 function Layout() {
   const [value, setValue] = React.useState(false)
   
@@ -49,12 +64,15 @@ function Layout() {
          onChange={(e,val)=> setValue(val)} 
          orientation='vertical'
         >
-          <StyledTab  label='Home' component={Link} to='/' />
-          <StyledTab  label='Page2' component={Link} to='/page2'/>
-          <StyledTab  label='Page3' component={Link} to='/page3'/>
+          <StyledTab  label='Home' component={Link} to='/'  className='link' />
+          <StyledTab  label='Page2' component={Link} to='/page2' className='link' />
+          <StyledTab  label='Page3' component={Link} to='/page3' className='link' />
         </StyledTabs>
     </div>
   )
+  React.useEffect(()=> {
+    activeLink()
+  })
   return (
     <>
       <MyAppBar elevation={0}>
